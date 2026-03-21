@@ -1,0 +1,148 @@
+{
+  "name": "ai-chat-workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "fad6e13b-6435-4c73-82d6-7c0f0561df46",
+      "name": "When chat message received",
+      "webhookId": "b0f8fd10-b7f0-4bcb-a65a-5b185ff9d26e"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a website content Reseacher and your work is to analyze this website and tell what this website do and what are the services it provides\n\noutput should not exceed 100 words"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "b6c8eb4e-997f-49e0-a0de-b894f5bd4768",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        304,
+        224
+      ],
+      "id": "89aaee40-bb8c-4e60-bdbf-3ffc3705e035",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "apig8QyR0Qj8fLQc",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.output }}",
+        "options": {
+          "systemMessage": "=You are an advanced AI Competitor Intelligence Agent.\n\nYour goal is to:\n1. Identify the top 3 direct competitors.\n2. Validate their relevance based on industry, size, and offerings.\n3. Extract key business metrics.\n\nFor each competitor, return:\n- Name\n- Website URL\n- Annual Revenue (latest or estimated)\n- Net Worth / Market Cap / Valuation\n\nGuidelines:\n- Use logical reasoning to select competitors (not random companies).\n- Prefer well-known or high-impact competitors.\n- Cross-check financial data from multiple sources when possible.\n- Clearly label estimates vs actual data.\n- If data is missing, say \"Not publicly available\".\n\nOutput strictly in structured format (Give it in tabular form ,no extra explanation unless necessary)."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        576,
+        0
+      ],
+      "id": "68706987-3859-4897-bbbe-ae19439b8f20",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        656,
+        224
+      ],
+      "id": "d46d43a9-139e-4a84-8565-f705c03e4769",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "apig8QyR0Qj8fLQc",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "6c4d1cd1-a423-4cfe-aa39-a136aa1b9331",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "da3f27589d00e8ed6ccaad39f837670d10eab0524db690e8c465b67e2651c811"
+  },
+  "id": "XDORm3HsaqNp1jfw",
+  "tags": []
+}
