@@ -1,21 +1,35 @@
 # n8n Automation Workflows 🚀
 
-This repository contains automation workflows built using n8n.
+This repository contains automation workflows built using n8n, including form-based automation and AI-powered workflows.
+
+---
 
 ## 🔧 Workflows
 
-### 1. Form-Based Email Automation
+### 1. 📩 Form-Based Email Automation
 
 * Collects user input via form
 * Processes data using Edit Fields
-* Applies conditional logic
+* Applies conditional logic using IF node
 * Sends emails based on conditions
 
-### 2. AI Chat Workflow (Multi-Agent)
+#### 📸 Workflow image
+
+![Form Workflow](./form-workflow.png)
+
+---
+
+### 2. 🤖 AI Chat Workflow (Multi-Agent)
 
 * Receives chat input
 * Uses multiple AI agents (Google Gemini)
-* Processes and refines responses
+* Processes and refines responses step-by-step
+
+#### 📸 Workflow image
+
+![AI Workflow](./ai-workflow.png)
+
+---
 
 ## 🛠 Tech Stack
 
@@ -24,13 +38,32 @@ This repository contains automation workflows built using n8n.
 * Gmail API
 * Docker
 
-## 📌 Highlights
+---
 
-* Conditional automation logic
-* AI agent chaining
-* Real-world use cases
+## 📌 Key Highlights
+
+* 🔀 Conditional automation logic
+* 🤖 AI agent chaining
+* 🔗 Integration with external APIs
+* ⚙️ Modular workflow design
+
+---
+
+## 🚀 How to Use
+
+1. Import the `.json` workflow into your n8n instance
+2. Set up required credentials (Gmail, Gemini, etc.)
+3. Execute or activate the workflow
+
+---
 
 ## ⚠️ Note
 
-Credentials and API keys are not included for security reasons.
+* Credentials and API keys are not included for security reasons
+* This project is for learning and demonstration purposes
 
+---
+
+## 🙌 Author
+
+* Built by [Your Name]
