@@ -1,4 +1,4 @@
-# n8n Automation Workflows 🚀
+# n8n Automation Workflows 
 
 This repository contains automation workflows built using n8n, including form-based automation and AI-powered workflows.
 
@@ -64,6 +64,6 @@ This repository contains automation workflows built using n8n, including form-ba
 
 ---
 
-## 🙌 Author
+##  Author
 
 * Built by [Pothula Varun Kumar Reddy]
